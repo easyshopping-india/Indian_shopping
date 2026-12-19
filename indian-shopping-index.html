@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indian Shopping</title>
+<style>
+:root{--brown:#7c2d12;--orange:#c2410c;--cream:#fff7ed;--ink:#1f2937}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fffaf5;color:var(--ink)}
+header{background:white;position:sticky;top:0;z-index:2;box-shadow:0 2px 10px #0001}
+.offer{background:var(--brown);color:white;text-align:center;padding:8px;font-size:13px}
+.nav{max-width:1100px;margin:auto;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;color:var(--brown);white-space:nowrap}.logo span{color:#ea580c}
+form{display:flex;flex:1;min-width:190px}input{width:100%;padding:12px;border:1px solid #ead6c7;border-radius:8px 0 0 8px;font-size:15px}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 15px;font-weight:700;background:var(--brown);color:white}
+form button{border-radius:0 8px 8px 0}.cart{background:var(--cream);color:var(--brown);border:1px solid #ead6c7}
+nav{display:flex;gap:22px;overflow:auto;padding:10px 18px;border-top:1px solid #f3e8df;justify-content:center}
+nav a{color:#475569;text-decoration:none;font-size:14px;font-weight:bold;white-space:nowrap}
+main{max-width:1100px;margin:auto;padding:22px 18px 45px}
+.hero{background:linear-gradient(110deg,#7c2d12,#ea580c);color:white;border-radius:16px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 10px}.hero p{color:#ffedd5;margin:0 0 20px}.hero .cta{background:white;color:var(--brown);text-decoration:none;padding:12px 16px;border-radius:8px;font-weight:bold}.bag{font-size:85px}
+h2{margin:28px 0 15px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.product{background:white;border:1px solid #f0dfd1;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:145px;background:#fff0df;display:grid;place-items:center;font-size:65px}
+.details{padding:12px;display:flex;flex-direction:column;flex:1}.details h3{font-size:15px;margin:0 0 7px}.details p{font-size:12px;color:#64748b;margin:0}.price{font-weight:bold;color:var(--brown);font-size:18px;margin:12px 0}
+.add{margin-top:auto;width:100%}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.feature{background:white;border:1px solid #f0dfd1;border-radius:10px;padding:16px}.feature span{display:block;color:#64748b;font-size:13px;margin-top:5px}
+.note{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;padding:12px;border-radius:8px;margin-top:20px;font-size:13px}
+footer{background:#431407;color:#ffedd5;text-align:center;padding:22px;font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:27px}.bag{font-size:55px}}
+@media(max-width:450px){.nav{gap:9px;padding:12px}.logo{flex:1}.grid{gap:9px}.pic{height:115px}.details{padding:9px}.features{grid-template-columns:1fr}main{padding:15px 11px 35px}}
+</style>
+</head>
+<body>
+<header>
+<div class="offer">Welcome to Indian Shopping — Shop smart, shop India!</div>
+<div class="nav">
+<div class="logo">Indian <span>Shopping</span></div>
+<form id="searchForm"><input id="search" type="search" placeholder="Search products..." aria-label="Search products"><button>Search</button></form>
+<button class="cart" id="cart">🛒 Cart (<span id="count">0</span>)</button>
+</div>
+<nav>
+<a href="#products" data-cat="All">All Products</a><a href="#products" data-cat="Fashion">Fashion</a><a href="#products" data-cat="Electronics">Electronics</a><a href="#products" data-cat="Home">Home & Kitchen</a><a href="#products" data-cat="Beauty">Beauty</a>
+</nav>
+</header>
+<main>
+<section class="hero"><div><h1>Shop Smart.<br>Shop Indian.</h1><p>Discover everyday essentials, style and more.</p><a class="cta" href="#products">Explore Products</a></div><div class="bag">🛍️</div></section>
+<h2 id="products">Popular Products</h2>
+<section class="grid" id="grid"></section>
+<section class="features">
+<div class="feature"><b>🇮🇳 Made for India</b><span>A simple storefront for Indian shoppers.</span></div>
+<div class="feature"><b>🔎 Easy to explore</b><span>Search products and browse categories.</span></div>
+<div class="feature"><b>🛒 Quick cart</b><span>Add items and view your cart total.</span></div>
+</section>
+<div class="note">Demo store: cart data is saved only in this browser. Real orders, customer accounts and online payments are not connected yet.</div>
+</main>
+<footer>© <span id="year"></span> Indian Shopping. All rights reserved.</footer>
+<script>
+const products=[
+{id:1,n:"Cotton T-Shirt",c:"Fashion",p:499,e:"👕",d:"Comfortable everyday wear"},
+{id:2,n:"Sports Shoes",c:"Fashion",p:1299,e:"👟",d:"For everyday movement"},
+{id:3,n:"Wireless Headphones",c:"Electronics",p:1599,e:"🎧",d:"Enjoy your favourite audio"},
+{id:4,n:"Smart Watch",c:"Electronics",p:2199,e:"⌚",d:"A smart everyday accessory"},
+{id:5,n:"Steel Water Bottle",c:"Home",p:399,e:"🥤",d:"Reusable daily essential"},
+{id:6,n:"Table Lamp",c:"Home",p:899,e:"💡",d:"Warm light for your room"},
+{id:7,n:"Skincare Set",c:"Beauty",p:749,e:"🧴",d:"A simple self-care set"},
+{id:8,n:"Travel Backpack",c:"Fashion",p:999,e:"🎒",d:"Carry your essentials"}
+];
+let category="All",term="",cart=JSON.parse(localStorage.getItem("indianShoppingCart")||"[]");
+const rupees=n=>"₹"+n.toLocaleString("en-IN");
+function render(){
+const list=products.filter(x=>(category==="All"||x.c===category)&&(`${x.n} ${x.c}`.toLowerCase().includes(term)));
+document.getElementById("grid").innerHTML=list.length?list.map(x=>`<article class="product"><div class="pic">${x.e}</div><div class="details"><h3>${x.n}</h3><p>${x.d}</p><div class="price">${rupees(x.p)}</div><button class="add" onclick="add(${x.id})">Add to Cart</button></div></article>`).join(""):'<p>No products found.</p>';
+}
+function update(){document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);localStorage.setItem("indianShoppingCart",JSON.stringify(cart))}
+function add(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});update();alert("Added to cart!")}
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();term=document.getElementById("search").value.trim().toLowerCase();render()});
+document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{category=a.dataset.cat;render()}));
+document.getElementById("cart").addEventListener("click",()=>{if(!cart.length)return alert("Your cart is empty.");let lines=cart.map(x=>{let p=products.find(y=>y.id===x.id);return `${p.n} × ${x.qty}: ${rupees(p.p*x.qty)}`});let total=cart.reduce((s,x)=>s+products.find(y=>y.id===x.id).p*x.qty,0);alert("Your cart\n\n"+lines.join("\n")+"\n\nTotal: "+rupees(total))});
+document.getElementById("year").textContent=new Date().getFullYear();render();update();
+</script>
+</body>
+</html>
